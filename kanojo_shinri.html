@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好きだから、逃げたくなる。</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+  :root {
+    --bg:        #0f0c1a;
+    --bg2:       #16102a;
+    --bg3:       #1e1638;
+    --accent:    #c5aee0;
+    --accent2:   #e8c8d8;
+    --text:      #e8e0f0;
+    --text-sub:  #9888b0;
+    --text-mute: #5c4e70;
+    --border:    #2e2248;
+    --pink:      #e0a8c0;
+    --lavender:  #b898d0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.85;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 30%, rgba(160,100,200,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 70%, rgba(220,150,180,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(36px, 7vw, 62px);
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: 4px;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent2);
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--text-sub);
+    margin-top: 32px;
+    line-height: 2;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--border), transparent);
+    margin: 56px auto 0;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 28px 120px;
+  }
+
+  /* ===== INTRO ===== */
+  .intro {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .intro-lead {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 2.2;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .intro-lead strong {
+    color: var(--accent2);
+    font-weight: 400;
+  }
+
+  /* ===== INNER VOICE BOX (シグネチャ要素) ===== */
+  .inner-voice {
+    margin: 48px 0;
+    padding: 32px 36px;
+    background: linear-gradient(135deg, rgba(160,100,200,0.08) 0%, rgba(200,130,160,0.06) 100%);
+    border-left: 2px solid var(--lavender);
+    border-radius: 0 8px 8px 0;
+    position: relative;
+  }
+
+  .inner-voice::before {
+    content: '彼女の本音';
+    position: absolute;
+    top: -10px;
+    left: 36px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--lavender);
+    background: var(--bg);
+    padding: 0 8px;
+  }
+
+  .inner-voice p {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 2.2;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+
+  .inner-voice .voice-note {
+    margin-top: 16px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-mute);
+    font-style: normal;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .section-tag {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 300;
+    line-height: 1.6;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 36px;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--pink);
+  }
+
+  .body-text {
+    font-size: 14.5px;
+    line-height: 2.1;
+    color: #c8bcd8;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+
+  .body-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight {
+    margin: 40px 0;
+    padding: 28px 32px;
+    background: rgba(197, 174, 224, 0.06);
+    border: 1px solid rgba(197, 174, 224, 0.15);
+    border-radius: 6px;
+  }
+
+  .highlight p {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== PATTERN LIST ===== */
+  .pattern-list {
+    margin: 36px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pattern-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .pattern-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--lavender);
+    padding-top: 3px;
+    white-space: nowrap;
+  }
+
+  .pattern-content .pattern-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .pattern-content .pattern-desc {
+    font-size: 13.5px;
+    color: #a898b8;
+    line-height: 1.9;
+  }
+
+  /* ===== DIVIDER LINE ===== */
+  .rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 40px 0;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing {
+    padding: 80px 0 40px;
+    text-align: center;
+  }
+
+  .closing-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(18px, 3.5vw, 24px);
+    font-weight: 300;
+    line-height: 2;
+    color: var(--text);
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+  }
+
+  .closing-title em {
+    font-style: normal;
+    color: var(--accent2);
+  }
+
+  .closing-body {
+    font-size: 14px;
+    line-height: 2.3;
+    color: #a898b8;
+    letter-spacing: 0.5px;
+    max-width: 500px;
+    margin: 0 auto 48px;
+  }
+
+  .closing-rule {
+    width: 40px;
+    height: 1px;
+    background: var(--text-mute);
+    margin: 48px auto;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-mute);
+  }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 480px) {
+    .inner-voice { padding: 24px 20px; }
+    .inner-voice::before { left: 20px; }
+    .container { padding: 0 20px 80px; }
+    .highlight { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Female Psychology</p>
+  <h1 class="hero-title">
+    好きだから、<br><em>逃げたくなる。</em>
+  </h1>
+  <p class="hero-sub">
+    そっけない態度の裏に隠された、<br>
+    彼女の本当の気持ち
+  </p>
+  <div class="hero-divider"></div>
+</div>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro reveal">
+    <p class="intro-lead">
+      突然、返信が遅くなった。<br>
+      会っても、前より素っ気ない気がする。<br>
+      「もしかして嫌われた？」——<br><br>
+      でも、待ってください。<br>
+      <strong>その冷たさは、嫌いのサインじゃないかもしれない。</strong>
+    </p>
+  </div>
+
+  <!-- SECTION 1: なぜ逃げるのか -->
+  <div class="section reveal">
+    <p class="section-tag">心理の構造</p>
+    <h2 class="section-title">女性は、<em>感情が大きくなるほど</em><br>引いてしまうことがある</h2>
+
+    <div class="inner-voice">
+      <p>「会いたいって思うのに、<br>なんか怖くて、連絡できなくなった」</p>
+      <p class="voice-note">— これが、距離を置く女性のリアルな内心です</p>
+    </div>
+
+    <p class="body-text">
+      男性は好意が高まると「もっと近づきたい」と感じる傾向があります。でも女性は違います。<strong>感情が大きくなればなるほど、その感情に圧倒されて、無意識に距離を取ろうとすることがある</strong>のです。
+    </p>
+    <p class="body-text">
+      これは「嫌いになったから離れた」ではなく、「好きすぎて怖くなった」という心理状態です。感情の振れ幅が大きい女性ほど、この傾向が顕著に出ます。
+    </p>
+
+    <div class="highlight">
+      <p>💡 素っ気ない態度＝距離を置きたい<br>
+      ではなく、<br>
+      素っ気ない態度＝感情を処理しきれていない<br>
+      という可能性があります。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: 逃げる理由3つ -->
+  <div class="section reveal">
+    <p class="section-tag">具体的な理由</p>
+    <h2 class="section-title">「好きだけど逃げたくなる」<br><em>3つの心理パターン</em></h2>
+
+    <div class="pattern-list">
+      <div class="pattern-item">
+        <span class="pattern-label">01</span>
+        <div class="pattern-content">
+          <p class="pattern-title">傷つくのが怖い</p>
+          <p class="pattern-desc">好きになればなるほど、「もし振られたら」「もし裏切られたら」という恐怖が大きくなります。その恐怖から身を守るために、先に感情を切ろうとするのです。素っ気ない態度は、<strong style="color:#e8d0e8">自分を守るための防衛反応</strong>です。</p>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <div class="pattern-item">
+        <span class="pattern-label">02</span>
+        <div class="pattern-content">
+          <p class="pattern-title">好きを悟られたくない</p>
+          <p class="pattern-desc">女性は「好きバレ＝負け」と感じることがあります。特に恋愛経験のある女性ほど、好意を見せた時に傷ついた経験を持っています。だからこそ、感情が高まる時ほど<strong style="color:#e8d0e8">意図的にクールに振る舞おうとする</strong>のです。</p>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <div class="pattern-item">
+        <span class="pattern-label">03</span>
+        <div class="pattern-content">
+          <p class="pattern-title">感情の波に飲まれている</p>
+          <p class="pattern-desc">「好き」という感情は、女性にとって時にとても重たいものです。毎日のように考えてしまう、気づいたら彼のことばかり——そのオーバーヒートした感情を<strong style="color:#e8d0e8">クールダウンするために、物理的・心理的距離を置く</strong>ことがあります。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: 見分け方 -->
+  <div class="section reveal">
+    <p class="section-tag">見極めポイント</p>
+    <h2 class="section-title">「嫌いで離れた」と<br>「好きで逃げた」の<em>違い</em></h2>
+
+    <div class="inner-voice">
+      <p>「冷たくしてるわけじゃないんだけど、<br>うまく普通に話せなくて……」</p>
+      <p class="voice-note">— 好きで逃げている女性が、後から打ち明けた言葉</p>
+    </div>
+
+    <p class="body-text">
+      本当に嫌いになった場合、女性の態度にはある共通点があります。<strong>会話が事務的になる・返信に感情がなくなる・目が合わなくなる</strong>——こうした「無関心」のサインが出てきます。
+    </p>
+    <p class="body-text">
+      一方、「好きで逃げている」場合は違います。
+    </p>
+
+    <div class="highlight">
+      <p>
+        ✓ 素っ気ないのに、時々すごく優しい瞬間がある<br>
+        ✓ LINEは遅いのに、会うと楽しそうにしている<br>
+        ✓ 自分から距離を置くのに、こちらが離れると反応する<br>
+        ✓ 話す内容に、感情の揺れがある
+      </p>
+    </div>
+
+    <p class="body-text">
+      「冷たいのに、完全に切り捨てない」——この<strong>矛盾した態度こそが、まだ気持ちが残っているサイン</strong>です。
+    </p>
+  </div>
+
+  <!-- SECTION 4: どう対応するか -->
+  <div class="section reveal">
+    <p class="section-tag">あなたへのメッセージ</p>
+    <h2 class="section-title">じゃあ、<em>どうすればいい</em>のか</h2>
+
+    <p class="body-text">
+      「好きで逃げている女性」に対して、一番やってはいけないことがあります。それは、<strong>追いかけすぎること</strong>です。
+    </p>
+    <p class="body-text">
+      距離を置くのは「感情を処理したい」というサインです。そこに焦って連絡を重ねると、彼女はさらに追い詰められてしまいます。
+    </p>
+
+    <div class="inner-voice">
+      <p>「追ってこられると、余計に怖くなって<br>もっと逃げたくなった」</p>
+      <p class="voice-note">— 逃げていた期間を振り返って、ある女性が語った言葉</p>
+    </div>
+
+    <p class="body-text">
+      大切なのは、<strong>「この人は逃げても追ってこない、でも消えない」という安心感を作ること</strong>です。重すぎず、でも存在感は残す。そのバランスが、彼女が戻ってくるための土台になります。
+    </p>
+    <p class="body-text">
+      焦らないでください。彼女が距離を置いているのは、<strong>あなたを嫌いになったからじゃない</strong>かもしれない。その可能性を、まず知っておくだけで、今日あなたの見え方は変わるはずです。
+    </p>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing reveal">
+    <div class="closing-rule"></div>
+    <h3 class="closing-title">
+      嫌いじゃない、<br>
+      <em>ただ離れただけ。</em>
+    </h3>
+    <p class="closing-body">
+      素っ気ない態度の裏にある「怖さ」や「感情の重さ」を理解できた時、あなたは彼女に対して焦りではなく、余裕を持って関わることができます。それが、関係を前に進める最初の一歩です。
+    </p>
+    <div class="closing-rule"></div>
+    <p class="footer-note">Female Psychology Guide</p>
+  </div>
+
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
